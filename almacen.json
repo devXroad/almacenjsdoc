@@ -1,0 +1,16 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Teclado Mecánico",
+      "price": 45.5,
+      "units": 10
+    },
+    {
+      "id": 2,
+      "name": "Ratón Gaming",
+      "price": 25,
+      "units": 5
+    }
+  ]
+}

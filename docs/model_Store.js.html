@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: model/Store.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: model/Store.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import { Product } from "./Product.js";
+
+/**
+ * Clase para el almacén de productos
+ *
+ * @example
+ * let almacen = new Store(1)
+ * almacen.addProduct(1, "Ratón", 15, 20)
+ */
+export class Store {
+
+    //Parámetros
+    id = 0
+    products = []
+    lastProductId = 0
+
+    /**
+     * Constructor de Store
+     *
+     * @constructor
+     * @param {number} id - id del almacén
+     */
+    constructor(id) {
+        this.id = id
+        this.products = []
+        this.lastProductId = 0
+    }
+
+    /**
+     * Devuelve el id del almacén
+     *
+     * @readonly
+     * @return {number} - id del almacén
+     */
+    get getId() {
+        return this.id
+    }
+
+    /**
+     * Devuelve la lista de productos
+     *
+     * @readonly
+     * @return {Array} - array de productos
+     */
+    get getProducts() {
+        return this.products
+    }
+
+    /**
+     * Asigna el id del almacén
+     *
+     * @param {number} id - id del almacén
+     */
+    set setId(id) {
+        this.id = id
+    }
+
+    /**
+     * Busca un producto por su id
+     *
+     * @param {number} productId - id del producto
+     * @return {Product} - producto encontrado
+     */
+    findProduct(productId) {
+        return this.products.find(product => productId === product.id)
+    }
+
+    /**
+     * Crea y añade un producto al almacén
+     *
+     * @param {number} id - id del producto
+     * @param {string} name - nombre del producto
+     * @param {number} price - precio del producto
+     * @param {number} units - unidades del producto
+     * @return {Product} - producto añadido
+     */
+    addProduct(id, name, price, units) {
+        const newProduct = new Product(id, name, price, units)
+        this.products.push(newProduct)
+        return newProduct
+    }
+
+    /**
+     * Borra un producto del almacén por su id
+     *
+     * @param {number} productId - id del producto a borrar
+     * @return {Array} - producto borrado
+     */
+    delProduct(productId) {
+        const indexProductToDelete = this.products.findIndex(product => productId === product.id)
+        return this.products.splice(indexProductToDelete, 1)
+    }
+
+    /**
+     * Cambia las unidades de un producto
+     *
+     * @param {number} productId - id del producto
+     * @param {number} amount - unidades a sumar o restar
+     * @return {Product} - producto actualizado
+     */
+    changeProductUnits(productId, amount) {
+        const productToChange = this.findProduct(productId)
+        productToChange.changeUnits(amount)
+        return productToChange
+    }
+
+    /**
+     * Calcula el importe total del almacén
+     *
+     * @return {string} - importe total con 2 decimales
+     */
+    totalImport() {
+        return this.products.reduce((sum, product) => sum + product.productImport(), 0).toFixed(2)
+    }
+
+    /**
+     * Devuelve los productos con menos unidades que las indicadas
+     *
+     * @param {number} numUnits - número mínimo de unidades
+     * @return {Array} - productos con poco stock
+     */
+    underStock(numUnits) {
+        return this.products.filter(product => product.units &lt; numUnits)
+    }
+
+    /**
+     * Ordena los productos por unidades de mayor a menor
+     *
+     * @return {Array} - array ordenado por unidades
+     */
+    orderByUnits() {
+        const arrayOrderByUnits = [...this.products]
+        return arrayOrderByUnits.sort((prod1, prod2) => prod2.getUnits - prod1.getUnits)
+    }
+
+    /**
+     * Ordena los productos alfabéticamente por nombre
+     *
+     * @return {Array} - array ordenado por nombre
+     */
+    orderByName() {
+        const arrayOrderByName = [...this.products]
+        return arrayOrderByName.sort((prod1, prod2) => prod1.getName.localeCompare(prod2.getName))
+    }
+
+}</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Controller.html">Controller</a></li><li><a href="Product.html">Product</a></li><li><a href="Store.html">Store</a></li><li><a href="View.html">View</a></li></ul><h3>Global</h3><ul><li><a href="global.html#anadirProducto">anadirProducto</a></li><li><a href="global.html#customErrorValidationMessage">customErrorValidationMessage</a></li><li><a href="global.html#eliminarProducto">eliminarProducto</a></li><li><a href="global.html#modificarStock">modificarStock</a></li><li><a href="global.html#request">request</a></li><li><a href="global.html#validarCampo">validarCampo</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Thu Dec 10 2026 09:59:18 GMT+0100 (Central European Standard Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
